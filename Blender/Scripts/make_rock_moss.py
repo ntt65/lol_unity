@@ -14,7 +14,7 @@ for y in range(256):
         c=pal[(x//32)%8] if y>=224 else (0.5,0.5,0.5)
         i=(y*256+x)*4; px[i:i+4]=[c[0],c[1],c[2],1]
 img.pixels=px
-img.filepath_raw=OUT+"/T_Mistwood_Palette.png"; img.file_format='PNG'; img.save()
+img.filepath_raw=OUT+"/T_Mistwood_Palette.png"; img.file_format='PNG'; img.save(); img.pack()
 def cell_uv(k): return ((k*32+16)/256, (240)/256)
 # rock mesh
 bm=bmesh.new()

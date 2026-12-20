@@ -22,7 +22,7 @@ for y in range(256):
         c = (ROW0 if row == 0 else ROW1)[x//32] if row is not None else (0.5,0.5,0.5)
         i = (y*256+x)*4; px[i:i+4] = [c[0],c[1],c[2],1]
 img.pixels = px
-img.filepath_raw = OUT + "/T_Mistwood_Palette.png"; img.file_format = 'PNG'; img.save()
+img.filepath_raw = OUT + "/T_Mistwood_Palette.png"; img.file_format = 'PNG'; img.save(); img.pack()
 mat = bpy.data.materials.new("M_Mistwood_Palette"); mat.use_nodes = True
 bsdf = mat.node_tree.nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = 0.9
 tex = mat.node_tree.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.interpolation = 'Closest'

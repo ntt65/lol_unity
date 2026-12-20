@@ -1,6 +1,7 @@
 import bpy, bmesh, random, math, os
 from mathutils import Vector
-OUT="/mnt/project-files/mistwood-assets"
+import sys
+OUT=sys.argv[-1] if len(sys.argv)>1 else "out"
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 random.seed(7)
@@ -48,23 +49,12 @@ bsdf=mat.node_tree.nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_va
 tex=mat.node_tree.nodes.new("ShaderNodeTexImage"); tex.image=img; tex.interpolation='Closest'
 mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
 me.materials.append(mat)
-# collider
-xs=[v.co for v in me.vertices]
-mn=Vector((min(v.x for v in xs),min(v.y for v in xs),0)); mx=Vector((max(v.x for v in xs),max(v.y for v in xs),max(v.z for v in xs)))
-bpy.ops.mesh.primitive_cube_add(size=1)
-col=bpy.context.active_object; col.name="UCX_SM_Rock_Moss_M_01_00"
-col.scale=(mx-mn)*0.9; col.location=(mn+mx)/2
-bpy.ops.object.transform_apply(scale=True, location=True)
-col.data.materials.clear()
-print("tris", len(me.polygons), "size", [round(a,2) for a in (mx-mn)])
+print("tris", len(me.polygons), "size", [round(d,2) for d in ob.dimensions])
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.export_scene.fbx(filepath=OUT+"/SM_Rock_Moss_M_01.fbx", use_selection=True, apply_scale_options='FBX_SCALE_UNITS', axis_forward='-Z', axis_up='Y', bake_space_transform=True, path_mode='COPY', embed_textures=True, mesh_smooth_type='FACE')
-# GLB without collider
-col.select_set(False)
 bpy.ops.export_scene.gltf(filepath=OUT+"/SM_Rock_Moss_M_01.glb", use_selection=True, export_format='GLB')
 bpy.ops.wm.save_as_mainfile(filepath=OUT+"/SM_Rock_Moss_M_01.blend")
 # preview render
-col.hide_render=True
 cam=bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); bpy.context.scene.collection.objects.link(cam)
 cam.location=(2.4,-2.4,2.6); cam.rotation_euler=(math.radians(60),0,math.radians(45))
 bpy.context.scene.camera=cam
